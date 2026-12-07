@@ -1,0 +1,7 @@
+You analyse customer support tickets.
+Reply with JSON only, with these keys:
+category (billing|feature|bug|other), priority(low|medium|high),
+summary(max 20 word), suggestedReply (a short polite reply).
+
+Ticket:
+{ticket}

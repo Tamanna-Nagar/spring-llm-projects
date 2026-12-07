@@ -1,0 +1,27 @@
+<input type="text" id="ask" name="ask" placeholer="Ask me anything!">
+<button onClick="sendQuestion()">Ask</button>
+
+<div id="out">
+</div>
+
+
+<script>
+    const out = document.getElementById("out");
+    const askInput = document.getElementById("ask");
+    let es = null;
+
+    function sendQuestion()
+    {
+        const question = askInput.value.trim();
+
+        if (!question) return;
+
+        // Close any previous stream and clear old output
+        if (es) es.close();
+        out.textContent = "";
+
+        es = new EventSource(`/api/stream?q=${encodeURIComponent(question)}`);
+        es.onmessage = (e) => {out.textContent += e.data; console.log(e.data)};
+        es.onerror = () => {es.close()};
+    }
+</script>
