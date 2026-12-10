@@ -15,6 +15,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Set;
 
+// Rest Client example
+
 @Service
 public class TicketService
 {

@@ -11,6 +11,15 @@ import tools.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Map;
 
+
+// web client
+
+/**
+ * WebClient is the reactive client.
+ * It can hand you data piece by piece as it arrives, which is what streaming needs, so the controller returns a Flux<String>.
+ * This is why we added spring-boot-starter-webflux.
+ * Your app is still a normal servlet (Tomcat) app, and you only use WebClient and Flux inside it.
+ */
 @RestController
 public class StreamController
 {

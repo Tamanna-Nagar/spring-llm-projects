@@ -10,6 +10,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+// rest client
+
+/**
+ * RestClient is the modern blocking client in Spring MVC.
+ * You send the request, wait, and get the whole answer back.
+ * That is right for /analyze and /chat, where you need the complete text to parse or return.
+ */
+
 @RestController
 @RequestMapping("/api")
 public class TicketController
